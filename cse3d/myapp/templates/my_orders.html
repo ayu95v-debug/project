@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4">📦 My Orders</h2>
+
+    {% for order in orders %}
+        <div class="card p-4 mb-3 shadow-sm">
+            <div class="row">
+                <div class="col-md-8">
+                    <h5 class="card-title">{{ order.name }}</h5>
+                    <p class="card-text mb-1"><strong>Address:</strong> {{ order.address }}</p>
+                    <p class="card-text mb-1"><strong>Phone:</strong> {{ order.phone }}</p>
+                    <p class="card-text mb-1"><strong>Order Date:</strong> {{ order.created_at|date:"M d, Y H:i" }}</p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <h4 class="text-success">₹ {{ order.total }}</h4>
+                    <span class="badge bg-success">Completed</span>
+                </div>
+            </div>
+        </div>
+    {% empty %}
+        <div class="text-center mt-5">
+            <h4>No orders found</h4>
+            <p>You haven't placed any orders yet.</p>
+            <a href="{% url 'home' %}" class="btn btn-primary mt-3">Start Shopping</a>
+        </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

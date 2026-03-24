@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home{% endblock title %}
+
+{% block content %}
+
+<div class="container-fluid p-0">
+    <div class="banner">
+
+        <!-- Banner Image -->
+        <div style="background: linear-gradient(135deg, #FFD700, #FFA500); height: 400px; display: flex; align-items: center; justify-content: center;">
+            <div style="text-align: center; color: white;">
+                <h1>Welcome to Verma Jewelry</h1>
+                <p>Premium Gold & Diamond Jewelry</p>
+            </div>
+        </div>
+
+        <!-- Overlay -->
+        <div class="overlay"></div>
+
+        <!-- Text -->
+        <div class="banner-text">
+            <small class="since-texxt">Since 2004</small>
+            
+            <a href="#" class="btn btn-gold">Shop Now</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- ✅ PRODUCTS SECTION -->
+<div class="container mt-5 pt-5">
+    <h2 class="text-center mb-4">Our Products</h2>
+
+    <div class="row">
+       
+
+    {% for p in products %}
+
+    <div class="col-md-4 mb-4">
+        <div class="card product-card shadow-lg border-0">
+
+            <a href="{% url 'product_detail' p.id %}">
+
+                <div class="img-container">
+                    <img src="{{ p.image.url }}" class="card-img-top">
+                </div>
+
+                <div class="card-body text-center">
+                    <h5 class="fw-bold">{{ p.name }}</h5>
+                </div>
+
+            </a>
+
+            <p class="price text-center">₹ {{ p.price }}</p>
+            <a href="{% url 'add_to_cart' p.id %}" class="btn btn-dark w-100">
+               Add to Cart
+            </a>
+
+        </div>
+    </div>
+
+    {% endfor %}
+
+</div>
+</div>
+
+{% endblock content %}
